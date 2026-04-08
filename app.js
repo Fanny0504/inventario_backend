@@ -37,6 +37,16 @@ app.post('/proveedores', async (req, res) => {
   res.json(result.rows[0]);
 });
 
+app.get('/productos', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM productos');
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('No se puede obtener /productos');
+  }
+});
+
 app.listen(3000, () => {
   console.log('Servidor corriendo en http://localhost:3000');
 });
